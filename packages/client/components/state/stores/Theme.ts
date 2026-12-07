@@ -78,6 +78,11 @@ export type TypeTheme = {
    * Whether spoilers will be unspoiled by default
    */
   disableSpoilers: boolean;
+
+  /**
+   * Avatar radius
+   */
+  avatarRadius: number;
 };
 
 export type SelectedTheme = Pick<
@@ -96,6 +101,12 @@ export type SelectedTheme = Pick<
   contrast: number;
   variant: TypeTheme["m3Variant"];
 };
+
+/**
+ * Clamps a value between min and max
+ */
+const clamp = (value: number, min: number, max: number): number =>
+  Math.min(Math.max(value, min), max);
 
 /**
  * Manages theme information
@@ -153,6 +164,7 @@ export class Theme extends AbstractStore<"theme", TypeTheme> {
       messageGroupSpacing: 12,
 
       disableSpoilers: false,
+      avatarRadius: 50,
     };
   }
 
@@ -225,6 +237,10 @@ export class Theme extends AbstractStore<"theme", TypeTheme> {
 
     if (typeof input.disableSpoilers === 'boolean') {
       data.disableSpoilers = input.disableSpoilers;
+    }
+
+    if (typeof input.avatarRadius === "number") {
+      data.avatarRadius = clamp(input.avatarRadius, 0, 50);
     }
 
     return data;
@@ -414,5 +430,19 @@ export class Theme extends AbstractStore<"theme", TypeTheme> {
    */
   toggleDisableSpoilers() {
     this.set("disableSpoilers", !this.disableSpoilers);
+  }
+
+  /**
+   * Get the current avatar radius
+   */
+  get avatarRadius() {
+    return this.get().avatarRadius;
+  }
+
+  /**
+   * Set avatar radius
+   */
+  set avatarRadius(radius: number) {
+    this.set("avatarRadius", radius);
   }
 }
